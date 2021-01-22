@@ -152,12 +152,14 @@ Get the visualization script of the model at the passed index.
   ```
 
 ### Execute a model with existing simulation
-Execute a model with the simulation at the passed index and get the generated model plot.
+Execute a model at the passed index with the passed simulation and get the generated model plot.
 * URL: /execute/{i}
 * Method: `GET`
 * URL Params:
   - **Required**:
     - i=[integer]
+  - **Optional**:
+    - simulationIndex=[integer] Index of the existing simulation. If missing the model is executed with the default simulation.
 * Data Params: None
 * Success Response:
   - Code: 200
@@ -173,7 +175,25 @@ Execute a model with the simulation at the passed index and get the generated mo
   ```
 
 ### Execute a model with passed simulation
-#TODO: Document /execute{i}
+Execute a model at the passed index with the passed simulation and get the generated model plot.
+* URL: /execute/{i}
+* Method: `POST`
+* URL Params:
+  - **Required**:
+    - i=[integer]
+* Data Params:
+  - **Required**:
+    - simulation: JSON simulation **#TODO**
+* Success Response:
+  - Code: 200
+  - Content: SVG string.
+* Error Response:
+  - Code: 404
+  - Content: Not found
+* Sample call:
+  
+  **TODO**: Add example call
+
 
 ### Text search in models
 Search a word in the models metadata.
@@ -216,7 +236,43 @@ Get the existing simulations of the model at the passed index.
   ```
 
 ### Get the execution time of a model
-#TODO:
+Get the execution time of the model at the passed index.
+* URL: /executionTime/{i}
+* Method: `GET`
+* URL Params:
+  - **Required**:
+    - i=[integer]
+* Data Params: None
+* Success Response:
+  - Code: 200
+  - Content: Duration time in seconds (integer).
+* Error Response:
+  - Code: 404
+  - Content: Not found
+* Sample call:
+  ```javascript
+   fetch("/executionTime/0")
+    .then(response => response.text())
+    .then(executionTime => console.log(executionTime))  
+  ```
 
 ### Get the upload time of a model
-#TODO:
+Get the date when the model at the passed index was uploaded.
+* URL: /uploadDate/{i}
+* Method: `GET`
+* URL Params:
+  - **Required**:
+    - i=[integer]
+* Data Params: None
+* Success Response:
+  - Code: 200
+  - Content: Not found
+* Error Response:
+  - Code: 404
+  - Content: Not found
+* Sample call:
+  ```javascript
+  fetch("/uploadDate/0")
+    .then(response => response.text())
+    .then(uploadDate => console.log(uploadDate))
+  ```
